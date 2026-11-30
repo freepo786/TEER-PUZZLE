@@ -368,6 +368,18 @@ namespace TeerPuzzle.Editor
             Debug.Log("[Teer Puzzle] MainScene v1.4 build ho gayi: 10 managers, HUD (undo nahi), level map + pagination bar + settings button, win/lose overlays, theme dropdown, splash + settings screens.");
         }
 
+        // Unity Build Automation (UBA) ke liye pre-export method.
+        // UBA build target ki Advanced settings mein "Pre-Export Method Name"
+        // mein ye likhna hai: TeerPuzzle.Editor.SceneBuilder.PreExport
+        // UBA export se pehle ye chalata hai taake MainScene.unity ban jaye
+        // aur Build Settings mein register ho. (GameCI wala rasta naye Personal
+        // license se nahi chalta — .ulf CI container mein activate nahi hoti —
+        // is liye UBA use ho raha hai.)
+        public static void PreExport()
+        {
+            BuildMainScene();
+        }
+
         // ------------------------------------------------------------------
         // Helpers
         // ------------------------------------------------------------------
